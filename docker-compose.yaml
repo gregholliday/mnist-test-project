@@ -1,0 +1,15 @@
+services:
+  train:
+    build: .
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    command: python -m src.train --epochs 5 --batch-size 128 --device auto --data-dir data --out-dir models
+
+    # If your Docker is configured with NVIDIA runtime/toolkit, this enables GPU access.
+    # If not configured, it will still run on CPU (just slower).
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: ["gpu"]
